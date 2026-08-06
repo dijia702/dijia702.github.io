@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f4f7f7" />
+    <meta name="description" content="Sherry 雅思听写本地练习工具" />
+    <link rel="icon" href="data:," />
+    <title>雅思听力高频词1000词听写</title>
+    <script>
+      const nativeFetch = window.fetch.bind(window);
+      window.fetch = (input, init) => {
+        const url = typeof input === "string" ? input : input instanceof URL ? input.href : input.url;
+        if (url === "/fonts/Deng-Regular.ttf") {
+          return nativeFetch(
+            "https://raw.githubusercontent.com/dijia702/sherry-ielts-dictation/release/v1.2.0/public/fonts/Deng-Regular.ttf",
+            init,
+          );
+        }
+        return nativeFetch(input, init);
+      };
+    </script>
+    <script type="module" crossorigin src="./assets/index-Du1INs-H.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-Cf6OVlkd.css">
+  <link rel="manifest" href="./manifest.webmanifest"><script id="vite-plugin-pwa:register-sw" src="./registerSW.js"></script></head>
+  <body>
+    <div id="root"></div>
+  </body>
+</html>
