@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 520" role="img" aria-label="Technical Roadmap 01 · Statistical Rigor → Verifiable Quant Engineering">
+<defs>
+  <style>
+    text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;}
+    .serif-title{font-family:"Times New Roman","Noto Serif SC","Songti SC",Georgia,serif;}
+  </style>
+  <marker id="arrowhead" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#6b5d4f"/></marker>
+  <marker id="arrowhead-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#456e44"/></marker>
+  <marker id="arrowhead-blue" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#356792"/></marker>
+</defs>
+<rect width="1100" height="520" rx="16" fill="#fffdf8" stroke="#d9ccb6" stroke-width="1.5"/>
+<text x="32" y="38" class="serif-title" font-size="19.5" font-weight="700" letter-spacing="0.2" fill="#3d3226">Technical Roadmap 01 · Statistical Rigor → Verifiable Quant Engineering</text>
+<text x="32" y="59" class="serif-title" font-style="italic" font-size="12.2" fill="#6b5d4f">Evolution chain: First-Author Forecasting → QuantBT Constrained Engine → AutoAlpha Lab → HKU Capstone</text>
+<rect x="28" y="86" width="1044" height="214" rx="14" fill="#fdf8f0" stroke="#456e44" stroke-width="1.4"/><rect x="42" y="75" width="539" height="22" rx="6" fill="#fffdf8" stroke="#456e44" stroke-width="1"/><text x="54" y="90" font-size="11" font-weight="700" fill="#456e44">End-to-End Evolution Pipeline · Solving Real Researcher Friction Stage by Stage</text>
+<rect x="46" y="118" width="224" height="166" rx="10" fill="#e8eff7" stroke="#356792" stroke-width="1.5"/>
+<rect x="46" y="118" width="224" height="5" rx="2.5" fill="#356792" opacity="0.90"/>
+<rect x="178.4" y="128" width="81.6" height="17" rx="8.5" fill="#356792" opacity="0.14"/>
+<text x="219.2" y="139.5" text-anchor="middle" font-size="9.6" font-weight="700" fill="#356792">2025.07–11</text>
+<text x="59" y="162" class="serif-title" font-size="13.2" font-weight="700" fill="#3d3226">Stage 1 · Statistical Papers</text>
+<text x="59" y="183.0" font-size="11.0" fill="#6b5d4f">• BSc Statistics (84.74 / Top 16%)</text>
+<text x="59" y="200.5" font-size="11.0" fill="#6b5d4f">• P-spline×TCN &amp; SR-TCN papers</text>
+<text x="59" y="218.0" font-size="11.0" fill="#6b5d4f">• BTC 1-step MSE -10.02%</text>
+<text x="59" y="235.5" font-size="11.0" fill="#6b5d4f">• Sparse covariance &amp; SQP solver</text>
+<text x="59" y="253.0" font-size="11.0" fill="#6b5d4f">• Output: isolated null-control habit</text>
+<rect x="306" y="118" width="232" height="166" rx="10" fill="#eaf0e4" stroke="#456e44" stroke-width="1.5"/>
+<rect x="306" y="118" width="232" height="5" rx="2.5" fill="#456e44" opacity="0.90"/>
+<rect x="462.9" y="128" width="65.1" height="17" rx="8.5" fill="#456e44" opacity="0.14"/>
+<text x="495.4" y="139.5" text-anchor="middle" font-size="9.6" font-weight="700" fill="#456e44">2026.03+</text>
+<text x="319" y="162" class="serif-title" font-size="13.2" font-weight="700" fill="#3d3226">Stage 2 · QuantBT Engine</text>
+<text x="319" y="183.0" font-size="11.0" fill="#6b5d4f">• Friction: idealized fill leakage</text>
+<text x="319" y="200.5" font-size="11.0" fill="#6b5d4f">• Built-in PIT + T+1 sellable ledger</text>
+<text x="319" y="218.0" font-size="11.0" fill="#6b5d4f">• Limits, halts &amp; prod(1+r)-1</text>
+<text x="319" y="235.5" font-size="11.0" fill="#6b5d4f">• Holdout-isolated FactorSpec</text>
+<text x="319" y="253.0" font-size="11.0" fill="#6b5d4f">• Output: July PaperUI (07.16/18)</text>
+<rect x="574" y="118" width="232" height="166" rx="10" fill="#f6efe2" stroke="#d9ccb6" stroke-width="1.5"/>
+<rect x="574" y="118" width="232" height="5" rx="2.5" fill="#b56733" opacity="0.90"/>
+<rect x="736.8" y="128" width="59.2" height="17" rx="8.5" fill="#b56733" opacity="0.14"/>
+<text x="766.4" y="139.5" text-anchor="middle" font-size="9.6" font-weight="700" fill="#b56733">2026.11</text>
+<text x="587" y="162" class="serif-title" font-size="13.2" font-weight="700" fill="#3d3226">Stage 3 · AutoAlpha Lab</text>
+<text x="587" y="183.0" font-size="11.0" fill="#6b5d4f">• Friction: silent future-col leakage</text>
+<text x="587" y="200.5" font-size="11.0" fill="#6b5d4f">• SHA-256 read-only Parquet adapter</text>
+<text x="587" y="218.0" font-size="11.0" fill="#6b5d4f">• Regex guard blocks target/future</text>
+<text x="587" y="235.5" font-size="11.0" fill="#6b5d4f">• Pure formula eval + 33 pytests</text>
+<text x="587" y="253.0" font-size="11.0" fill="#6b5d4f">• Output: Human gate before CLI test</text>
+<rect x="842" y="118" width="212" height="166" rx="10" fill="#f3eefb" stroke="#7656b7" stroke-width="1.5"/>
+<rect x="842" y="118" width="212" height="5" rx="2.5" fill="#7656b7" opacity="0.90"/>
+<rect x="978.9" y="128" width="65.1" height="17" rx="8.5" fill="#7656b7" opacity="0.14"/>
+<text x="1011.4" y="139.5" text-anchor="middle" font-size="9.6" font-weight="700" fill="#7656b7">2027 HKU</text>
+<text x="855" y="162" class="serif-title" font-size="13.2" font-weight="700" fill="#3d3226">Stage 4 · HKU Capstone</text>
+<text x="855" y="183.0" font-size="11.0" fill="#6b5d4f">• Friction: hidden run assumption diff</text>
+<text x="855" y="200.5" font-size="11.0" fill="#6b5d4f">• INTC7001 Customer Discovery</text>
+<text x="855" y="218.0" font-size="11.0" fill="#6b5d4f">• INTC7091–92 Assumption-Diff UI</text>
+<text x="855" y="235.5" font-size="11.0" fill="#6b5d4f">• INTC7002 production ROI judgment</text>
+<text x="855" y="253.0" font-size="11.0" fill="#6b5d4f">• Goal: FinTech AI Solutions Lead</text>
+<line x1="270" y1="200" x2="306" y2="200" stroke="#356792" stroke-width="1.6" marker-end="url(#arrowhead-blue)"/>
+<rect x="270.2" y="181.0" width="35.6" height="15" rx="3" fill="#fffdf8"/>
+<text x="288.0" y="192.0" text-anchor="middle" font-size="10" font-weight="600" fill="#356792">Math</text>
+<line x1="538" y1="200" x2="574" y2="200" stroke="#456e44" stroke-width="1.6" marker-end="url(#arrowhead-accent)"/>
+<rect x="538.2" y="181.0" width="35.6" height="15" rx="3" fill="#fffdf8"/>
+<text x="556.0" y="192.0" text-anchor="middle" font-size="10" font-weight="600" fill="#456e44">Lake</text>
+<line x1="806" y1="200" x2="842" y2="200" stroke="#7656b7" stroke-width="1.6" marker-end="url(#arrowhead)"/>
+<rect x="806.2" y="181.0" width="35.6" height="15" rx="3" fill="#fffdf8"/>
+<text x="824.0" y="192.0" text-anchor="middle" font-size="10" font-weight="600" fill="#7656b7">Diff</text>
+<rect x="46" y="316" width="1008" height="134" rx="10" fill="#fffdf8" stroke="#d9ccb6" stroke-width="1.5"/>
+<rect x="46" y="316" width="1008" height="5" rx="2.5" fill="#456e44" opacity="0.90"/>
+<rect x="978.9" y="326" width="65.1" height="17" rx="8.5" fill="#456e44" opacity="0.14"/>
+<text x="1011.4" y="337.5" text-anchor="middle" font-size="9.6" font-weight="700" fill="#456e44">Verified</text>
+<text x="59" y="360" class="serif-title" font-size="13.2" font-weight="700" fill="#3d3226">Cross-Stage Verification &amp; Confidentiality Spine</text>
+<text x="59" y="381.0" font-size="11.0" fill="#6b5d4f">• Pipeline Integrity: Time-series split hygiene → QuantBT PIT announcement ledger → AutoAlpha zero-copy lake</text>
+<text x="59" y="398.5" font-size="11.0" fill="#6b5d4f">• Competition Verification: WorldQuant Gold Level (2026.02) &amp; PandaAI Factor Cup II IR #4 (2026.01)</text>
+<text x="59" y="416.0" font-size="11.0" fill="#6b5d4f">• NDA Boundary: Proprietary EVO-TQX diagrams, CLI code, and internal documents are strictly excluded everywhere</text>
+<line x1="32" y1="470" x2="1068" y2="470" stroke="#d9ccb6" stroke-width="1"/>
+<rect x="32" y="484" width="18" height="12" rx="3" fill="#356792" fill-opacity="0.16" stroke="#356792" stroke-width="1.5"/><text x="56" y="494" font-size="11" fill="#6b5d4f">Statistical &amp; manuscript base</text><rect x="270" y="484" width="18" height="12" rx="3" fill="#456e44" fill-opacity="0.16" stroke="#456e44" stroke-width="1.5"/><text x="294" y="494" font-size="11" fill="#6b5d4f">Independent backtest/data core</text><rect x="514" y="484" width="18" height="12" rx="3" fill="#7656b7" fill-opacity="0.16" stroke="#7656b7" stroke-width="1.5"/><text x="538" y="494" font-size="11" fill="#6b5d4f">HKU MSc(I&amp;T) curriculum fit</text>
+<text x="1068" y="494" text-anchor="end" font-size="10.5" fill="#6b5d4f">Dijia Zhang · Architecture Blueprint</text>
+</svg>

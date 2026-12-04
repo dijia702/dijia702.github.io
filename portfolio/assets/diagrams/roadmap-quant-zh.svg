@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 520" role="img" aria-label="技术路线图 01 · 从数理统计模型到可核验量化系统的演化路径">
+<defs>
+  <style>
+    text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;}
+    .serif-title{font-family:"Times New Roman","Noto Serif SC","Songti SC",Georgia,serif;}
+  </style>
+  <marker id="arrowhead" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#6b5d4f"/></marker>
+  <marker id="arrowhead-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#456e44"/></marker>
+  <marker id="arrowhead-blue" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#356792"/></marker>
+</defs>
+<rect width="1100" height="520" rx="16" fill="#fffdf8" stroke="#d9ccb6" stroke-width="1.5"/>
+<text x="32" y="38" class="serif-title" font-size="19.5" font-weight="700" letter-spacing="0.2" fill="#3d3226">技术路线图 01 · 从数理统计模型到可核验量化系统的演化路径</text>
+<text x="32" y="59" class="serif-title" font-style="italic" font-size="12.2" fill="#6b5d4f">完整演进链：两篇一作时序论文 → QuantBT 约束回测引擎 → AutoAlpha Lab 只读本地工作台 → 港大 Capstone 原型</text>
+<rect x="28" y="86" width="1044" height="214" rx="14" fill="#fdf8f0" stroke="#456e44" stroke-width="1.4"/><rect x="42" y="75" width="317" height="22" rx="6" fill="#fffdf8" stroke="#456e44" stroke-width="1"/><text x="54" y="90" font-size="11" font-weight="700" fill="#456e44">端到端演进路线 · 每一步解决上一阶段的真实科研痛点</text>
+<rect x="46" y="118" width="224" height="166" rx="10" fill="#e8eff7" stroke="#356792" stroke-width="1.5"/>
+<rect x="46" y="118" width="224" height="5" rx="2.5" fill="#356792" opacity="0.90"/>
+<rect x="178.4" y="128" width="81.6" height="17" rx="8.5" fill="#356792" opacity="0.14"/>
+<text x="219.2" y="139.5" text-anchor="middle" font-size="9.6" font-weight="700" fill="#356792">2025.07–11</text>
+<text x="59" y="162" class="serif-title" font-size="13.2" font-weight="700" fill="#3d3226">Stage 1 · 一作论文与统计</text>
+<text x="59" y="183.0" font-size="11.0" fill="#6b5d4f">• BSc Statistics (84.74 / 前16%)</text>
+<text x="59" y="200.5" font-size="11.0" fill="#6b5d4f">• P-spline×TCN &amp; SR-TCN 在审</text>
+<text x="59" y="218.0" font-size="11.0" fill="#6b5d4f">• BTC 单步预测 MSE -10.02%</text>
+<text x="59" y="235.5" font-size="11.0" fill="#6b5d4f">• L1 稀疏协方差 &amp; SQP 优化</text>
+<text x="59" y="253.0" font-size="11.0" fill="#6b5d4f">• 产出：假设隔离与消融习惯</text>
+<rect x="306" y="118" width="232" height="166" rx="10" fill="#eaf0e4" stroke="#456e44" stroke-width="1.5"/>
+<rect x="306" y="118" width="232" height="5" rx="2.5" fill="#456e44" opacity="0.90"/>
+<rect x="462.9" y="128" width="65.1" height="17" rx="8.5" fill="#456e44" opacity="0.14"/>
+<text x="495.4" y="139.5" text-anchor="middle" font-size="9.6" font-weight="700" fill="#456e44">2026.03+</text>
+<text x="319" y="162" class="serif-title" font-size="13.2" font-weight="700" fill="#3d3226">Stage 2 · QuantBT 引擎</text>
+<text x="319" y="183.0" font-size="11.0" fill="#6b5d4f">• 痛点：回测脱节真实规则与快照</text>
+<text x="319" y="200.5" font-size="11.0" fill="#6b5d4f">• 市场规则内嵌：PIT + T+1 账本</text>
+<text x="319" y="218.0" font-size="11.0" fill="#6b5d4f">• 涨跌停、停牌与几何复合归因</text>
+<text x="319" y="235.5" font-size="11.0" fill="#6b5d4f">• 冻结 holdout-isolated Spec</text>
+<text x="319" y="253.0" font-size="11.0" fill="#6b5d4f">• 产出：7月模拟盘 UI (07.16/18)</text>
+<rect x="574" y="118" width="232" height="166" rx="10" fill="#f6efe2" stroke="#d9ccb6" stroke-width="1.5"/>
+<rect x="574" y="118" width="232" height="5" rx="2.5" fill="#b56733" opacity="0.90"/>
+<rect x="736.8" y="128" width="59.2" height="17" rx="8.5" fill="#b56733" opacity="0.14"/>
+<text x="766.4" y="139.5" text-anchor="middle" font-size="9.6" font-weight="700" fill="#b56733">2026.11</text>
+<text x="587" y="162" class="serif-title" font-size="13.2" font-weight="700" fill="#3d3226">Stage 3 · AutoAlpha Lab</text>
+<text x="587" y="183.0" font-size="11.0" fill="#6b5d4f">• 痛点：自动化搜索潜藏前视泄漏</text>
+<text x="587" y="200.5" font-size="11.0" fill="#6b5d4f">• SHA-256 只读直连 QuantBT 湖</text>
+<text x="587" y="218.0" font-size="11.0" fill="#6b5d4f">• 正则拦截 target/future 列名</text>
+<text x="587" y="235.5" font-size="11.0" fill="#6b5d4f">• 纯公式检验与 33 项 pytest 通过</text>
+<text x="587" y="253.0" font-size="11.0" fill="#6b5d4f">• 产出：人类门控先审再交 CLI</text>
+<rect x="842" y="118" width="212" height="166" rx="10" fill="#f3eefb" stroke="#7656b7" stroke-width="1.5"/>
+<rect x="842" y="118" width="212" height="5" rx="2.5" fill="#7656b7" opacity="0.90"/>
+<rect x="978.9" y="128" width="65.1" height="17" rx="8.5" fill="#7656b7" opacity="0.14"/>
+<text x="1011.4" y="139.5" text-anchor="middle" font-size="9.6" font-weight="700" fill="#7656b7">2027 HKU</text>
+<text x="855" y="162" class="serif-title" font-size="13.2" font-weight="700" fill="#3d3226">Stage 4 · HKU Capstone</text>
+<text x="855" y="183.0" font-size="11.0" fill="#6b5d4f">• 痛点：假设漂移难快速定位差异</text>
+<text x="855" y="200.5" font-size="11.0" fill="#6b5d4f">• INTC7001 结构化用户观察调研</text>
+<text x="855" y="218.0" font-size="11.0" fill="#6b5d4f">• INTC7091–92 假设差异浏览器</text>
+<text x="855" y="235.5" font-size="11.0" fill="#6b5d4f">• INTC7002 评估运维成本与价值</text>
+<text x="855" y="253.0" font-size="11.0" fill="#6b5d4f">• 目标：FinTech AI 解决方案架构</text>
+<line x1="270" y1="200" x2="306" y2="200" stroke="#356792" stroke-width="1.6" marker-end="url(#arrowhead-blue)"/>
+<rect x="271.5" y="181.0" width="33.0" height="15" rx="3" fill="#fffdf8"/>
+<text x="288.0" y="192.0" text-anchor="middle" font-size="10" font-weight="600" fill="#356792">理论</text>
+<line x1="538" y1="200" x2="574" y2="200" stroke="#456e44" stroke-width="1.6" marker-end="url(#arrowhead-accent)"/>
+<rect x="533.8" y="181.0" width="44.5" height="15" rx="3" fill="#fffdf8"/>
+<text x="556.0" y="192.0" text-anchor="middle" font-size="10" font-weight="600" fill="#456e44">只读湖</text>
+<line x1="806" y1="200" x2="842" y2="200" stroke="#7656b7" stroke-width="1.6" marker-end="url(#arrowhead)"/>
+<rect x="801.8" y="181.0" width="44.5" height="15" rx="3" fill="#fffdf8"/>
+<text x="824.0" y="192.0" text-anchor="middle" font-size="10" font-weight="600" fill="#7656b7">差异化</text>
+<rect x="46" y="316" width="1008" height="134" rx="10" fill="#fffdf8" stroke="#d9ccb6" stroke-width="1.5"/>
+<rect x="46" y="316" width="1008" height="5" rx="2.5" fill="#456e44" opacity="0.90"/>
+<rect x="978.9" y="326" width="65.1" height="17" rx="8.5" fill="#456e44" opacity="0.14"/>
+<text x="1011.4" y="337.5" text-anchor="middle" font-size="9.6" font-weight="700" fill="#456e44">Verified</text>
+<text x="59" y="360" class="serif-title" font-size="13.2" font-weight="700" fill="#3d3226">工程不变量与数据源严格划分 · 保障学术严谨与 NDA 合规</text>
+<text x="59" y="381.0" font-size="11.0" fill="#6b5d4f">• 数据闭环：P-spline/SR-TCN 的序列防前视习惯 → QuantBT 公告日 PIT 引擎 → AutoAlpha 零副本读取，全链无副本污染</text>
+<text x="59" y="398.5" font-size="11.0" fill="#6b5d4f">• 比赛实证：WorldQuant Challenge Gold 等级 (2026.02) · PandaAI 第二届因子大赛 IR 榜第 4 名 (2026.01)</text>
+<text x="59" y="416.0" font-size="11.0" fill="#6b5d4f">• NDA 隔离：PandaAI / EVO-TQX 内部商用架构、源码与 CLI 文档完全不出现在本图及公开材料中</text>
+<line x1="32" y1="470" x2="1068" y2="470" stroke="#d9ccb6" stroke-width="1"/>
+<rect x="32" y="484" width="18" height="12" rx="3" fill="#356792" fill-opacity="0.16" stroke="#356792" stroke-width="1.5"/><text x="56" y="494" font-size="11" fill="#6b5d4f">统计与论文根基</text><rect x="164" y="484" width="18" height="12" rx="3" fill="#456e44" fill-opacity="0.16" stroke="#456e44" stroke-width="1.5"/><text x="188" y="494" font-size="11" fill="#6b5d4f">自主研发回测/数据架构</text><rect x="338" y="484" width="18" height="12" rx="3" fill="#7656b7" fill-opacity="0.16" stroke="#7656b7" stroke-width="1.5"/><text x="362" y="494" font-size="11" fill="#6b5d4f">港大 MSc(I&amp;T) 课程映射</text>
+<text x="1068" y="494" text-anchor="end" font-size="10.5" fill="#6b5d4f">Dijia Zhang · Architecture Blueprint</text>
+</svg>

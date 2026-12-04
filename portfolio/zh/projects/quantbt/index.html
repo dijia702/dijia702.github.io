@@ -1,0 +1,63 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="张荻佳港大 MSc(I&amp;T) 作品集：系统架构设计、统计研究与 AI Agent 工程。"><meta name="theme-color" content="#fdf8f0"><title>QuantBT · Dijia Zhang</title><link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../../../assets/style.css"><script src="../../../assets/site.js" defer></script></head><body id="top"><a class="skip" href="#main">跳转正文</a><nav class="site-header" aria-label="主导航"><div class="inner"><a class="logo" href="../../../zh/index.html">dijia<span>/portfolio</span></a><button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav" hidden>菜单</button><ul class="links" id="main-nav"><li><a href="../../../zh/index.html#architecture-map">架构与港大</a></li><li><a href="../../../zh/index.html#work">代表作</a></li><li><a href="../../../zh/index.html#more">更多项目</a></li><li><a href="../../../zh/index.html#experience">经历</a></li><li><a href="../../../zh/index.html#downloads">展示与资料</a></li><li><a href="../../../zh/index.html#contact">联系</a></li><li><a class="language" href="../../../projects/quantbt/index.html" data-language hreflang="en">EN</a></li></ul></div></nav><main id="main"><section class="case-hero wrap"><a class="back-link" href="../../../zh/work/index.html">← 全部作品</a><div class="case-heading"><div><p class="case-kind">QuantBT</p><h1>A 股量化研究平台</h1><p class="lead">独立开发的 A 股研究平台，将 AI 辅助因子搜索、时点回测与每次实验的假设记录连接起来。</p></div><figure class="overview-diagram"><figcaption>研究流程</figcaption><ol class="overview-steps"><li><span class="overview-node" aria-hidden="true"></span><strong>研究假设</strong><p>明确待检验的问题</p></li><li><span class="overview-node" aria-hidden="true"></span><strong>因子生成</strong><p>AI 搜索候选因子</p></li><li><span class="overview-node" aria-hidden="true"></span><strong>约束回测</strong><p>纳入交易规则与成本</p></li><li><span class="overview-node" aria-hidden="true"></span><strong>实验复查</strong><p>查看记录与反馈</p></li></ol><p class="overview-note">流程示意 · 保留每次实验的设置与结果。</p></figure><div class="case-meta"><div><strong>我的贡献</strong><p>独立开发：研究流程、因子搜索整合、真实交易约束与实验追踪。</p></div><div><strong>项目状态</strong><p>独立项目 · 2026.03 至今</p></div><div><strong>方法与工具</strong><p>AlphaGen / PPO · Research Agents · 时点数据 · Python</p></div></div></div></section><div class="wrap case-layout"><aside class="case-toc"><span>项目导航</span><a href="#architecture">系统架构与边界</a><a href="#design-notes">设计细节说明</a><a href="#code-excerpts">代码节选</a><a href="#section-0">问题从哪里来</a><a href="#section-1">连接研究的各个环节</a><a href="#section-2">市场约束也是模型的一部分</a><a href="#section-3">让每次实验可以回看</a><a href="#section-4">结果记录与范围</a><a href="#sources">资料来源</a></aside><div class="case-body"><section class="case-section decision"><h2>一个关键设计选择</h2><p>把市场约束放进评估环节：因子与策略使用一致的信息范围和交易规则。</p></section><section id="architecture" class="case-section arch-blueprint">
+      <div class="arch-header">
+        <div>
+          <span class="arch-eyebrow">// 系统架构与权属边界</span>
+          <h2>分层系统架构图</h2>
+        </div>
+        <div class="course-chips"><span class="course-chip">INTC7003 Data-Driven Innovation</span><span class="course-chip">INTC7091–7092 Capstone</span></div>
+      </div>
+      <figure class="arch-figure">
+        <a href="../../../assets/diagrams/arch-quantbt-zh.svg" data-preview aria-label="放大查看系统架构图">
+          <img src="../../../assets/diagrams/arch-quantbt-zh.svg" width="1100" height="520" alt="QuantBT 系统架构图" loading="lazy">
+          <span class="figure-enlarge">全屏查看高清架构蓝图 ↗</span>
+        </a>
+        <figcaption>QuantBT 分层系统架构（独立全栈开发）：连接 AI 因子搜索、A 股时点交易约束（T+1、涨跌停、停牌与滑点手续费）以及不可变实验快照，让假设变化可回溯审计。</figcaption>
+      </figure>
+      <div class="arch-grid">
+        <div class="arch-callout">
+          <strong>核心架构权衡</strong>
+          <p>将时点数据边界、T+1、涨跌停、停牌与成本滑点直接内嵌进核心回测引擎，并在每次运行后保存不可变配置快照——宁可牺牲部分跑批吞吐，也要保证每组结果都可在相同规则下复查。</p>
+        </div>
+        <div class="arch-callout boundary">
+          <strong>个人贡献与外部边界</strong>
+          <p>个人 100% 独立架构设计与工程实现；7 月模拟盘看板快照与 8 月 CV 回测记录严格分口径呈现。</p>
+        </div>
+      </div>
+    </section><section id="design-notes" class="case-section"><h2>系统设计与工程权衡详解</h2><div class="design-notes-grid"><article class="design-note-card"><h3>1. 严格几何收益契约与反前视偏差约束</h3><p>量化回测失真往往源于近似算术收益累加或训练/样本外集混用。QuantBT 在反事实归因中强制采用精确几何累乘 prod(1+r)-1 计算累计回报与最大回撤，并在因子适配器层硬编码拦截含 holdout 路径的冻结部署读取，从数据结构层杜绝样本外泄露。</p></article><article class="design-note-card"><h3>2. A 股 T+1 持仓账本与同步撮合状态机</h3><p>为打通历史回测与模拟盘演进，PaperBrokerAdapter 在账户状态中显式拆分总持仓 shares 与当日可卖股份 sellable_shares（严格遵守 A 股 T+1），在换手预算上限约束下先卖后买并持久化已执行信号账本，保证断点恢复时的幂等性。</p></article></div></section><section class="case-section"><h2>真实界面截图与实验图表</h2><div class="evidence-gallery"><figure class="project-evidence evidence-quantbt"><a href="../../../assets/images/quantbt-dashboard.webp" data-preview><img src="../../../assets/images/quantbt-dashboard.webp" width="1492" height="2819" alt="QuantBT 模拟盘监控看板快照（2026.07.16）" loading="lazy"><span class="figure-enlarge">查看完整图片 ↗</span></a><figcaption>历史真实界面（2026.07.16）：展示净值监控、持仓明细与择时仓位曝光追踪；与 CV 8 月回测口径分开记录。</figcaption></figure><figure class="project-evidence evidence-quantbt"><a href="../../../assets/images/quantbt-monitor-0718.webp" data-preview><img src="../../../assets/images/quantbt-monitor-0718.webp" width="1440" height="2721" alt="QuantBT 周末组合诊断与风险监测页面（2026.07.18）" loading="lazy"><span class="figure-enlarge">查看完整图片 ↗</span></a><figcaption>历史真实界面（2026.07.18）：周末调仓诊断视图，用于检查撮合状态、拒单记录与绩效归因。</figcaption></figure></div></section><section id="code-excerpts" class="case-section"><h2>核心工程代码节选</h2><div class="code-showcase"><article class="code-card">
+          <div class="code-card-head"><span class="code-file">src/quantbt/skills/analyze/attribution/counterfactual.py</span><span class="code-lang">Python · Verified Excerpt</span></div>
+          <div class="code-meta"><h3>反事实归因核心 · 严格几何复合收益与基准差值</h3><p>在各消融变体间统一执行 prod(1+r)-1 几何复合收益与净值回撤计算，杜绝不同基准切换时的指标失真。</p></div>
+          <pre><code>def _metrics(returns: list[float], annualization: int = 252) -&gt; dict:
+    &quot;&quot;&quot;Compute portfolio metrics; total_return strictly equals prod(1+r)-1.&quot;&quot;&quot;
+    if not returns:
+        return {&quot;total_return&quot;: 0.0, &quot;ann_return&quot;: 0.0, &quot;max_drawdown&quot;: 0.0, &quot;sharpe&quot;: 0.0, &quot;calmar&quot;: 0.0}
+    rs = [float(r) for r in returns]
+    growth = 1.0
+    for r in rs:
+        growth *= 1.0 + r
+    total_return = growth - 1.0
+    ann_return = -1.0 if growth &lt;= 0.0 else growth ** (annualization / len(rs)) - 1.0
+
+    peak, nav, max_drawdown = 1.0, 1.0, 0.0
+    for r in rs:
+        nav *= 1.0 + r
+        peak = max(peak, nav)
+        max_drawdown = min(max_drawdown, nav / peak - 1.0)</code></pre>
+        </article><article class="code-card">
+          <div class="code-card-head"><span class="code-file">src/quantbt/skills/agent/agora/factor_adapter.py</span><span class="code-lang">Python · Verified Excerpt</span></div>
+          <div class="code-meta"><h3>样本外隔离设计 · 禁止 Holdout 执行与注册表污染</h3><p>通过不可变 frozen dataclass 隔离全局因子注册表，并在加载路径显式拒绝 holdout 审计目录与非 train 切片。</p></div>
+          <pre><code>@dataclass(frozen=True, slots=True)
+class AgoraDeploymentFactorAdapter:
+    &quot;&quot;&quot;Immutable, detached factor metadata for one frozen deployment.&quot;&quot;&quot;
+    source_path: Path
+    deployment: AgoraDeployment
+    factor_specs: tuple[FactorSpec, ...]
+
+    @classmethod
+    def load(cls, path: str | Path) -&gt; &quot;AgoraDeploymentFactorAdapter&quot;:
+        source = Path(path).resolve()
+        if any(part.casefold() == &quot;holdout&quot; for part in source.parts):
+            raise ValueError(&quot;Agora deployment under holdout is not executable&quot;)
+        payload = json.loads(source.read_text(encoding=&quot;utf-8&quot;))
+        if payload.get(&quot;segment&quot;) != &quot;train&quot;:
+            raise ValueError(&quot;Agora deployment must be frozen from the train segment&quot;)</code></pre>
+        </article></div></section><section id="section-0" class="case-section"><h2>问题从哪里来</h2><p>一个因子看起来不错，下一步是检验它能否经受真实约束。我构建 QuantBT，将想法生成、市场规则和实验历史连接起来，让回测结论有据可查。</p></section><section id="section-1" class="case-section"><h2>连接研究的各个环节</h2><p>从假设生成因子逻辑与代码，让候选进入时点回测，再通过多目标反馈指导下一轮搜索。我将 AlphaGen/PPO、LLM 引导搜索与 Research Agents 整合到这一流程中。</p></section><div class="ai-flow workflow-quantbt"><div class="workflow-heading">让实验环环相扣。</div><div class="flow-controls" role="group" hidden aria-label="探索流程"><button type="button" data-step="0" aria-pressed="true"><span>01</span>假设</button><button type="button" data-step="1" aria-pressed="false"><span>02</span>生成</button><button type="button" data-step="2" aria-pressed="false"><span>03</span>回测</button><button type="button" data-step="3" aria-pressed="false"><span>04</span>复查</button></div><div class="flow-step" data-panel="0"><span class="flow-number" aria-hidden="true">01</span><div><h3>从可检验的想法出发。</h3><p>先明确研究问题，再进入因子搜索。</p><span class="tech">Research Agents</span></div></div><div class="flow-step" data-panel="1"><span class="flow-number" aria-hidden="true">02</span><div><h3>把想法转化为因子逻辑。</h3><p>连接 LLM 引导搜索、AlphaGen/PPO 与候选代码生成。</p><span class="tech">LLM · AlphaGen / PPO</span></div></div><div class="flow-step" data-panel="2"><span class="flow-number" aria-hidden="true">03</span><div><h3>遵守时点与可交易约束。</h3><p>使用时点数据，纳入 T+1、涨跌停、停牌、手续费与滑点。</p><span class="tech">时点回测</span></div></div><div class="flow-step" data-panel="3"><span class="flow-number" aria-hidden="true">04</span><div><h3>让结果带着假设留下来。</h3><p>结合反馈、实验日志和快照，决定下一次修改什么。</p><span class="tech">反馈 · 日志 · 快照</span></div></div><p class="caption">流程示意 · 点击步骤查看。</p></div><section id="section-2" class="case-section"><h2>市场约束也是模型的一部分</h2><p>时点数据要求每次决策只使用当时可获得的信息。停牌与涨跌停限制可交易性，T+1、手续费与滑点改变策略实际能够获得的结果。分市场状态评估进一步检验总体表现是否掩盖了差异。</p></section><section id="section-3" class="case-section"><h2>让每次实验可以回看</h2><p>实验日志、快照与回滚保留历史运行及其设置。我希望研究者能够回到某个候选，检查假设，再决定下一次修改什么。这种对可追溯性的关注也延伸到我目前的 Agent 工具调用工作。</p></section><section id="section-4" class="case-section"><h2>结果记录与范围</h2><p>CV 记录了 60 多个筛选因子，以及截至 2026 年 8 月 17 日的一次回测：收益 76.08%、相对中证 500 的几何超额收益 60.61%、夏普比率 2.13。现有记录未附完整起始日期、因子筛选阈值、基准计算口径与运行导出。这些是项目记录中的结果，未经本作品集独立复现，无法据此确认稳健性或未来收益。</p></section><section class="case-section related-studies"><h2>相关项目</h2><a class="source-link" href="../autoalpha-lab/index.html"><div><strong>AutoAlpha Lab</strong><span>直连 QuantBT 数据，将研究任务、候选比较与人工选择后的平台测试整合到本地工作台。</span></div><span>↗</span></a></section><section class="case-section" id="sources"><h2>回到原始材料。</h2><p class="source-note">依据 2026 年 11 月港大申请材料中的项目记录整理。流程图为示意；当前资料未附公开演示与可复现评测包。</p></section></div></div><div class="wrap next-study"><span>下一项探索</span><a href="../pandaai-research-tools/index.html">PandaAI / EVO-TQX ↗</a></div></main><footer class="site-footer"><p class="mono">dijia@portfolio ~ $ <span style="color:var(--accent)">exit 0</span></p><p>© 2026 张荻佳</p><div class="download-links"><a class="text-link" href="../../../output/pdf/Dijia-Zhang-HKU-IT-Deck-updated.pdf" download>港大 I&T 展示 PDF ↓</a><a class="text-link" href="../../../output/ppt/Dijia-Zhang-HKU-IT-Portfolio.pptx" download>演讲版 PPTX ↓</a><a class="text-link" href="../../../output/pdf/Dijia-Zhang-Portfolio-final.pdf" download>精选作品集 PDF ↓</a><a class="text-link" href="../../../output/pdf/Dijia-Zhang-CV.pdf" download>英文 CV ↓</a></div></footer><dialog class="image-dialog" aria-labelledby="preview-title"><div class="dialog-toolbar"><h2 id="preview-title"></h2><button type="button" data-close>关闭 ×</button></div><img alt=""><a class="text-link" data-original href="">打开原始图片 ↗</a></dialog></body></html>

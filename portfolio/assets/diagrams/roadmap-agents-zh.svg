@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 520" role="img" aria-label="技术路线图 02 · 可审计多智能体系统与用户驱动迭代路径">
+<defs>
+  <style>
+    text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;}
+    .serif-title{font-family:"Times New Roman","Noto Serif SC","Songti SC",Georgia,serif;}
+  </style>
+  <marker id="arrowhead" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#6b5d4f"/></marker>
+  <marker id="arrowhead-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#456e44"/></marker>
+  <marker id="arrowhead-blue" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#356792"/></marker>
+</defs>
+<rect width="1100" height="520" rx="16" fill="#fffdf8" stroke="#d9ccb6" stroke-width="1.5"/>
+<text x="32" y="38" class="serif-title" font-size="19.5" font-weight="700" letter-spacing="0.2" fill="#3d3226">技术路线图 02 · 可审计多智能体系统与用户驱动迭代路径</text>
+<text x="32" y="59" class="serif-title" font-style="italic" font-size="12.2" fill="#6b5d4f">从医疗 RAG 模块解耦 → Task IR 冲突熔断器 → OpenClaw 飞书真实用户反馈重构 → 港大 INTC7001 方法论</text>
+<rect x="28" y="86" width="1044" height="214" rx="14" fill="#fdf8f0" stroke="#7656b7" stroke-width="1.4"/><rect x="42" y="75" width="374" height="22" rx="6" fill="#fffdf8" stroke="#7656b7" stroke-width="1"/><text x="54" y="90" font-size="11" font-weight="700" fill="#7656b7">AI 系统演进路线 · 可定位错误 + 状态防翻转 + 用户后半程体验</text>
+<rect x="46" y="118" width="224" height="166" rx="10" fill="#e8eff7" stroke="#356792" stroke-width="1.5"/>
+<rect x="46" y="118" width="224" height="5" rx="2.5" fill="#356792" opacity="0.90"/>
+<rect x="194.9" y="128" width="65.1" height="17" rx="8.5" fill="#356792" opacity="0.14"/>
+<text x="227.4" y="139.5" text-anchor="middle" font-size="9.6" font-weight="700" fill="#356792">2026.02+</text>
+<text x="59" y="162" class="serif-title" font-size="13.2" font-weight="700" fill="#3d3226">1. MedWeave / AI 医生</text>
+<text x="59" y="183.0" font-size="11.0" fill="#6b5d4f">• Router/Medical/Reflection 解耦</text>
+<text x="59" y="200.5" font-size="11.0" fill="#6b5d4f">• Milvus HNSW + BM25 + RRF</text>
+<text x="59" y="218.0" font-size="11.0" fill="#6b5d4f">• 实时问答与用药卡片 UI 集成</text>
+<text x="59" y="235.5" font-size="11.0" fill="#6b5d4f">• 独立 4B SFT：ZeRO-3 → ZeRO-2</text>
+<text x="59" y="253.0" font-size="11.0" fill="#6b5d4f">• 单轮预估 67.7h → 13h (4×A100)</text>
+<rect x="306" y="118" width="232" height="166" rx="10" fill="#f6efe2" stroke="#d9ccb6" stroke-width="1.5"/>
+<rect x="306" y="118" width="232" height="5" rx="2.5" fill="#7656b7" opacity="0.90"/>
+<rect x="468.8" y="128" width="59.2" height="17" rx="8.5" fill="#7656b7" opacity="0.14"/>
+<text x="498.4" y="139.5" text-anchor="middle" font-size="9.6" font-weight="700" fill="#7656b7">2026.07</text>
+<text x="319" y="162" class="serif-title" font-size="13.2" font-weight="700" fill="#3d3226">2. BOCQ 预算感知路由</text>
+<text x="319" y="183.0" font-size="11.0" fill="#6b5d4f">• Shenzhen Zero One · X-Idea</text>
+<text x="319" y="200.5" font-size="11.0" fill="#6b5d4f">• 14 个 LLM · 2,169 评测任务</text>
+<text x="319" y="218.0" font-size="11.0" fill="#6b5d4f">• 含 417 多模态样本消融分析</text>
+<text x="319" y="235.5" font-size="11.0" fill="#6b5d4f">• 性价比 Pareto 前沿可视化</text>
+<text x="319" y="253.0" font-size="11.0" fill="#6b5d4f">• 奠定成本-收益评估量化思维</text>
+<rect x="574" y="118" width="232" height="166" rx="10" fill="#f3eefb" stroke="#7656b7" stroke-width="1.5"/>
+<rect x="574" y="118" width="232" height="5" rx="2.5" fill="#7656b7" opacity="0.90"/>
+<rect x="726.2" y="128" width="69.8" height="17" rx="8.5" fill="#7656b7" opacity="0.14"/>
+<text x="761.1" y="139.5" text-anchor="middle" font-size="9.6" font-weight="700" fill="#7656b7">V6 → V10</text>
+<text x="587" y="162" class="serif-title" font-size="13.2" font-weight="700" fill="#3d3226">3. Task IR (V6 → V10)</text>
+<text x="587" y="183.0" font-size="11.0" fill="#6b5d4f">• 痛点：长上下文降效且状态易翻</text>
+<text x="587" y="200.5" font-size="11.0" fill="#6b5d4f">• V6 先查回执：72 vs 62 终态</text>
+<text x="587" y="218.0" font-size="11.0" fill="#6b5d4f">• V10 误差画像 + 保护边界字段</text>
+<text x="587" y="235.5" font-size="11.0" fill="#6b5d4f">• detect_state_conflicts 熔断器</text>
+<text x="587" y="253.0" font-size="11.0" fill="#6b5d4f">• DeepSeek/Kimi Pareto 前沿最优</text>
+<rect x="842" y="118" width="212" height="166" rx="10" fill="#eaf0e4" stroke="#456e44" stroke-width="1.5"/>
+<rect x="842" y="118" width="212" height="5" rx="2.5" fill="#456e44" opacity="0.90"/>
+<rect x="962.4" y="128" width="81.6" height="17" rx="8.5" fill="#456e44" opacity="0.14"/>
+<text x="1003.2" y="139.5" text-anchor="middle" font-size="9.6" font-weight="700" fill="#456e44">2026.05–06</text>
+<text x="855" y="162" class="serif-title" font-size="13.2" font-weight="700" fill="#3d3226">4. OpenClaw 用户发现</text>
+<text x="855" y="183.0" font-size="11.0" fill="#6b5d4f">• 15 个金融 Skills 定时调度</text>
+<text x="855" y="200.5" font-size="11.0" fill="#6b5d4f">• 单任务准备耗时：30m → 3m</text>
+<text x="855" y="218.0" font-size="11.0" fill="#6b5d4f">• 关键发现：飞书同事重扫读溯源</text>
+<text x="855" y="235.5" font-size="11.0" fill="#6b5d4f">• 依反馈重构卡片与原文锚点</text>
+<text x="855" y="253.0" font-size="11.0" fill="#6b5d4f">• 直通 INTC7001 先观察再构建</text>
+<line x1="270" y1="200" x2="306" y2="200" stroke="#356792" stroke-width="1.6" marker-end="url(#arrowhead-blue)"/>
+<rect x="271.5" y="181.0" width="33.0" height="15" rx="3" fill="#fffdf8"/>
+<text x="288.0" y="192.0" text-anchor="middle" font-size="10" font-weight="600" fill="#356792">评估</text>
+<line x1="538" y1="200" x2="574" y2="200" stroke="#7656b7" stroke-width="1.6" marker-end="url(#arrowhead)"/>
+<rect x="539.5" y="181.0" width="33.0" height="15" rx="3" fill="#fffdf8"/>
+<text x="556.0" y="192.0" text-anchor="middle" font-size="10" font-weight="600" fill="#7656b7">预算</text>
+<line x1="806" y1="200" x2="842" y2="200" stroke="#456e44" stroke-width="1.6" marker-end="url(#arrowhead-accent)"/>
+<rect x="807.5" y="181.0" width="33.0" height="15" rx="3" fill="#fffdf8"/>
+<text x="824.0" y="192.0" text-anchor="middle" font-size="10" font-weight="600" fill="#456e44">体验</text>
+<rect x="46" y="316" width="1008" height="134" rx="10" fill="#fffdf8" stroke="#d9ccb6" stroke-width="1.5"/>
+<rect x="46" y="316" width="1008" height="5" rx="2.5" fill="#7656b7" opacity="0.90"/>
+<rect x="955.3" y="326" width="88.7" height="17" rx="8.5" fill="#7656b7" opacity="0.14"/>
+<text x="999.7" y="337.5" text-anchor="middle" font-size="9.6" font-weight="700" fill="#7656b7">Design Spine</text>
+<text x="59" y="360" class="serif-title" font-size="13.2" font-weight="700" fill="#3d3226">贯穿所有 AI 项目的三大核心工程法则 · Connecting Research to HKU MSc(I&amp;T)</text>
+<text x="59" y="381.0" font-size="11.0" fill="#6b5d4f">• 1. 失败位置可归因：MedWeave 拆分检索与反思，Task IR 禁止预填 next_action/result/plan，避免错误黑箱化</text>
+<text x="59" y="398.5" font-size="11.0" fill="#6b5d4f">• 2. 确定性门控先于推理：用静态规则/哈希与 detect_state_conflicts 拦截状态重叠，再交由大模型判断</text>
+<text x="59" y="416.0" font-size="11.0" fill="#6b5d4f">• 3. 用户工作流主导交付形式：OpenClaw 证实“速度提升 90%”只有配合“几秒内可核验原文”才真正被团队采纳</text>
+<line x1="32" y1="470" x2="1068" y2="470" stroke="#d9ccb6" stroke-width="1"/>
+<rect x="32" y="484" width="18" height="12" rx="3" fill="#356792" fill-opacity="0.16" stroke="#356792" stroke-width="1.5"/><text x="56" y="494" font-size="11" fill="#6b5d4f">模块化 RAG 与路由评测</text><rect x="208" y="484" width="18" height="12" rx="3" fill="#7656b7" fill-opacity="0.16" stroke="#7656b7" stroke-width="1.5"/><text x="232" y="494" font-size="11" fill="#6b5d4f">Task IR 冲突熔断工程</text><rect x="380" y="484" width="18" height="12" rx="3" fill="#456e44" fill-opacity="0.16" stroke="#456e44" stroke-width="1.5"/><text x="404" y="494" font-size="11" fill="#6b5d4f">飞书真实用户发现与采纳</text>
+<text x="1068" y="494" text-anchor="end" font-size="10.5" fill="#6b5d4f">Dijia Zhang · Architecture Blueprint</text>
+</svg>

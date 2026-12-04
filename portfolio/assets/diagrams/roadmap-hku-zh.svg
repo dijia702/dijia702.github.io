@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 520" role="img" aria-label="港大 MSc(I&amp;T) 个人发展与 Capstone 技术路线图 (2025 – 2028+)">
+<defs>
+  <style>
+    text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;}
+    .serif-title{font-family:"Times New Roman","Noto Serif SC","Songti SC",Georgia,serif;}
+  </style>
+  <marker id="arrowhead" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#6b5d4f"/></marker>
+  <marker id="arrowhead-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#456e44"/></marker>
+  <marker id="arrowhead-blue" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#356792"/></marker>
+</defs>
+<rect width="1100" height="520" rx="16" fill="#fffdf8" stroke="#d9ccb6" stroke-width="1.5"/>
+<text x="32" y="38" class="serif-title" font-size="19.5" font-weight="700" letter-spacing="0.2" fill="#3d3226">港大 MSc(I&amp;T) 个人发展与 Capstone 技术路线图 (2025 – 2028+)</text>
+<text x="32" y="59" class="serif-title" font-style="italic" font-size="12.2" fill="#6b5d4f">完整适配路径：统计学实证根基 → 用户摩擦转化产品 → INTC7001/7002/7091-92 闭环 → 金融科技 AI 领军者</text>
+<rect x="28" y="86" width="1044" height="214" rx="14" fill="#fdf8f0" stroke="#b56733" stroke-width="1.4"/><rect x="42" y="75" width="369" height="22" rx="6" fill="#fffdf8" stroke="#b56733" stroke-width="1"/><text x="54" y="90" font-size="11" font-weight="700" fill="#b56733">Personal Statement 核心脉络 · 为何港大创新学院与我很契合</text>
+<rect x="46" y="118" width="224" height="166" rx="10" fill="#e8eff7" stroke="#356792" stroke-width="1.5"/>
+<rect x="46" y="118" width="224" height="5" rx="2.5" fill="#356792" opacity="0.90"/>
+<rect x="200.8" y="128" width="59.2" height="17" rx="8.5" fill="#356792" opacity="0.14"/>
+<text x="230.4" y="139.5" text-anchor="middle" font-size="9.6" font-weight="700" fill="#356792">Phase 1</text>
+<text x="59" y="162" class="serif-title" font-size="13.2" font-weight="700" fill="#3d3226">2025 · 实证根基与实习</text>
+<text x="59" y="183.0" font-size="11.0" fill="#6b5d4f">• 统计学 84.74 分 (专业前 16%)</text>
+<text x="59" y="200.5" font-size="11.0" fill="#6b5d4f">• 瑞达瑞控：ClickHouse + 20 因子</text>
+<text x="59" y="218.0" font-size="11.0" fill="#6b5d4f">• 两篇高频/跳跃扩散一作论文</text>
+<text x="59" y="235.5" font-size="11.0" fill="#6b5d4f">• 国赛数模二等奖 / 市调三等奖</text>
+<text x="59" y="253.0" font-size="11.0" fill="#6b5d4f">• 追问：假设改变时策略如何变化</text>
+<rect x="306" y="118" width="232" height="166" rx="10" fill="#eaf0e4" stroke="#456e44" stroke-width="1.5"/>
+<rect x="306" y="118" width="232" height="5" rx="2.5" fill="#456e44" opacity="0.90"/>
+<rect x="468.8" y="128" width="59.2" height="17" rx="8.5" fill="#456e44" opacity="0.14"/>
+<text x="498.4" y="139.5" text-anchor="middle" font-size="9.6" font-weight="700" fill="#456e44">Phase 2</text>
+<text x="319" y="162" class="serif-title" font-size="13.2" font-weight="700" fill="#3d3226">2026 · 全栈架构与发现</text>
+<text x="319" y="183.0" font-size="11.0" fill="#6b5d4f">• QuantBT 约束内嵌 &amp; 模拟盘</text>
+<text x="319" y="200.5" font-size="11.0" fill="#6b5d4f">• OpenClaw 飞书提效 30m → 3m</text>
+<text x="319" y="218.0" font-size="11.0" fill="#6b5d4f">• PandaAI 商业工作流 (NDA)</text>
+<text x="319" y="235.5" font-size="11.0" fill="#6b5d4f">• AutoAlpha Lab + Task IR V10</text>
+<text x="319" y="253.0" font-size="11.0" fill="#6b5d4f">• WorldQuant 金奖 &amp; 因子榜第 4</text>
+<rect x="574" y="118" width="232" height="166" rx="10" fill="#faf0e8" stroke="#b56733" stroke-width="1.5"/>
+<rect x="574" y="118" width="232" height="5" rx="2.5" fill="#b56733" opacity="0.90"/>
+<rect x="730.9" y="128" width="65.1" height="17" rx="8.5" fill="#b56733" opacity="0.14"/>
+<text x="763.4" y="139.5" text-anchor="middle" font-size="9.6" font-weight="700" fill="#b56733">HKU Year</text>
+<text x="587" y="162" class="serif-title" font-size="13.2" font-weight="700" fill="#3d3226">2027 · HKU 课程与毕业设计</text>
+<text x="587" y="183.0" font-size="11.0" fill="#6b5d4f">• INTC7001 用户洞察与快速原型</text>
+<text x="587" y="200.5" font-size="11.0" fill="#6b5d4f">• INTC7091 访谈高折腾回测痛点</text>
+<text x="587" y="218.0" font-size="11.0" fill="#6b5d4f">• INTC7092 回测假设差异比对原型</text>
+<text x="587" y="235.5" font-size="11.0" fill="#6b5d4f">• INTC7002 评估运维与真实 ROI</text>
+<text x="587" y="253.0" font-size="11.0" fill="#6b5d4f">• INTC7003–04 模型治理与伦理</text>
+<rect x="842" y="118" width="212" height="166" rx="10" fill="#f3eefb" stroke="#7656b7" stroke-width="1.5"/>
+<rect x="842" y="118" width="212" height="5" rx="2.5" fill="#7656b7" opacity="0.90"/>
+<rect x="961.2" y="128" width="82.8" height="17" rx="8.5" fill="#7656b7" opacity="0.14"/>
+<text x="1002.6" y="139.5" text-anchor="middle" font-size="9.6" font-weight="700" fill="#7656b7">Career Goal</text>
+<text x="855" y="162" class="serif-title" font-size="13.2" font-weight="700" fill="#3d3226">2028+ · 金融科技 AI 领军</text>
+<text x="855" y="183.0" font-size="11.0" fill="#6b5d4f">• FinTech AI 解决方案工程师</text>
+<text x="855" y="200.5" font-size="11.0" fill="#6b5d4f">• 科研端：可核验因子归因智能体</text>
+<text x="855" y="218.0" font-size="11.0" fill="#6b5d4f">• 投研端：通俗可解释回撤透视</text>
+<text x="855" y="235.5" font-size="11.0" fill="#6b5d4f">• 打通“统计严谨 × 软件易用”</text>
+<text x="855" y="253.0" font-size="11.0" fill="#6b5d4f">• 赋能用户发现未预期市场洞察</text>
+<line x1="270" y1="200" x2="306" y2="200" stroke="#356792" stroke-width="1.6" marker-end="url(#arrowhead-blue)"/>
+<rect x="265.8" y="181.0" width="44.5" height="15" rx="3" fill="#fffdf8"/>
+<text x="288.0" y="192.0" text-anchor="middle" font-size="10" font-weight="600" fill="#356792">工程化</text>
+<line x1="538" y1="200" x2="574" y2="200" stroke="#456e44" stroke-width="1.6" marker-end="url(#arrowhead-accent)"/>
+<rect x="539.5" y="181.0" width="33.0" height="15" rx="3" fill="#fffdf8"/>
+<text x="556.0" y="192.0" text-anchor="middle" font-size="10" font-weight="600" fill="#456e44">聚焦</text>
+<line x1="806" y1="200" x2="842" y2="200" stroke="#b56733" stroke-width="1.6" marker-end="url(#arrowhead)"/>
+<rect x="807.5" y="181.0" width="33.0" height="15" rx="3" fill="#fffdf8"/>
+<text x="824.0" y="192.0" text-anchor="middle" font-size="10" font-weight="600" fill="#b56733">放大</text>
+<rect x="46" y="316" width="1008" height="134" rx="10" fill="#fffdf8" stroke="#d9ccb6" stroke-width="1.5"/>
+<rect x="46" y="316" width="1008" height="5" rx="2.5" fill="#b56733" opacity="0.90"/>
+<rect x="949.5" y="326" width="94.5" height="17" rx="8.5" fill="#b56733" opacity="0.14"/>
+<text x="996.7" y="337.5" text-anchor="middle" font-size="9.6" font-weight="700" fill="#b56733">Capstone Plan</text>
+<text x="59" y="360" class="serif-title" font-size="13.2" font-weight="700" fill="#3d3226">INTC7091 → INTC7092 Capstone 原型技术栈设计（直接延续个人既有模块）</text>
+<text x="59" y="381.0" font-size="11.0" fill="#6b5d4f">• 底层快照合约：复用 QuantBT [Factor AST + Data Hash + Market Rules + Benchmark Spec] 不可变四元组</text>
+<text x="59" y="398.5" font-size="11.0" fill="#6b5d4f">• 冲突与差异引擎：复用 Task IR V10 detect_state_conflicts 抑制幻觉叙事，强制钉死参数、成本与行情版本变更</text>
+<text x="59" y="416.0" font-size="11.0" fill="#6b5d4f">• 先验证再扩展：先在 INTC7001/7091 中观察量化研究员真实核查顺序，再按 INTC7002 评估是否值得长期运维</text>
+<line x1="32" y1="470" x2="1068" y2="470" stroke="#d9ccb6" stroke-width="1"/>
+<rect x="32" y="484" width="18" height="12" rx="3" fill="#356792" fill-opacity="0.16" stroke="#356792" stroke-width="1.5"/><text x="56" y="494" font-size="11" fill="#6b5d4f">统计研究与竞赛阶段</text><rect x="188" y="484" width="18" height="12" rx="3" fill="#456e44" fill-opacity="0.16" stroke="#456e44" stroke-width="1.5"/><text x="212" y="494" font-size="11" fill="#6b5d4f">全栈构建与用户发现</text><rect x="343" y="484" width="18" height="12" rx="3" fill="#b56733" fill-opacity="0.16" stroke="#b56733" stroke-width="1.5"/><text x="367" y="494" font-size="11" fill="#6b5d4f">港大 I&amp;T 课程与毕业设计</text>
+<text x="1068" y="494" text-anchor="end" font-size="10.5" fill="#6b5d4f">Dijia Zhang · Architecture Blueprint</text>
+</svg>

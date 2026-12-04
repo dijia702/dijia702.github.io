@@ -1,0 +1,52 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="张荻佳港大 MSc(I&amp;T) 作品集：系统架构设计、统计研究与 AI Agent 工程。"><meta name="theme-color" content="#fdf8f0"><title>任务语义 IR · Agent 交接 · Dijia Zhang</title><link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../../../assets/style.css"><script src="../../../assets/site.js" defer></script></head><body id="top"><a class="skip" href="#main">跳转正文</a><nav class="site-header" aria-label="主导航"><div class="inner"><a class="logo" href="../../../zh/index.html">dijia<span>/portfolio</span></a><button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav" hidden>菜单</button><ul class="links" id="main-nav"><li><a href="../../../zh/index.html#architecture-map">架构与港大</a></li><li><a href="../../../zh/index.html#work">代表作</a></li><li><a href="../../../zh/index.html#more">更多项目</a></li><li><a href="../../../zh/index.html#experience">经历</a></li><li><a href="../../../zh/index.html#downloads">展示与资料</a></li><li><a href="../../../zh/index.html#contact">联系</a></li><li><a class="language" href="../../../projects/agent-handoff/index.html" data-language hreflang="en">EN</a></li></ul></div></nav><main id="main"><section class="case-hero wrap"><a class="back-link" href="../../../zh/work/index.html">← 全部作品</a><div class="case-heading"><div><p class="case-kind">任务语义 IR · Agent 交接</p><h1>让 Agent 准确接手任务</h1><p class="lead">用结构化任务状态与按需取证，帮助下一个 Agent 继续任务，避免遗漏约束或重复执行。</p></div><figure class="overview-diagram"><figcaption>根据证据继续任务</figcaption><ol class="overview-steps"><li><span class="overview-node" aria-hidden="true"></span><strong>保存状态</strong><p>保留已完成与待办事项</p></li><li><span class="overview-node" aria-hidden="true"></span><strong>核对证据</strong><p>核实是否已经执行</p></li><li><span class="overview-node" aria-hidden="true"></span><strong>按需补问</strong><p>补取影响下一步的事实</p></li><li><span class="overview-node" aria-hidden="true"></span><strong>执行核验</strong><p>检查动作、回执与终态</p></li></ol><p class="overview-note">流程示意 · 非运行界面截图。</p></figure><div class="case-meta"><div><strong>我的贡献</strong><p>任务状态设计、交接实现、取证逻辑与可回放的配对评测。</p></div><div><strong>项目状态</strong><p>研究原型 · 2026.11</p></div><div><strong>方法与工具</strong><p>Task state / IR · Multi-agent systems · 评估 · Python</p></div></div></div></section><div class="wrap case-layout"><aside class="case-toc"><span>项目导航</span><a href="#architecture">系统架构与边界</a><a href="#design-notes">设计细节说明</a><a href="#code-excerpts">代码节选</a><a href="#section-0">交接时要保留什么</a><a href="#section-1">从结构化交接到按需取证</a><a href="#section-2">评估动作与最终状态</a><a href="#section-3">V6 的一次限定范围对照</a><a href="#section-4">下一步验证</a><a href="#section-5">后续 V10 演进：选择性状态继承与冲突门控</a><a href="#sources">资料来源</a></aside><div class="case-body"><section id="architecture" class="case-section arch-blueprint">
+      <div class="arch-header">
+        <div>
+          <span class="arch-eyebrow">// 系统架构与权属边界</span>
+          <h2>分层系统架构图</h2>
+        </div>
+        <div class="course-chips"><span class="course-chip">INTC7003 Data-Driven Innovation</span><span class="course-chip">INTC7091–7092 Capstone</span></div>
+      </div>
+      <figure class="arch-figure">
+        <a href="../../../assets/diagrams/arch-handoff-zh.svg" data-preview aria-label="放大查看系统架构图">
+          <img src="../../../assets/diagrams/arch-handoff-zh.svg" width="1100" height="520" alt="任务语义 IR · Agent 交接 系统架构图" loading="lazy">
+          <span class="figure-enlarge">全屏查看高清架构蓝图 ↗</span>
+        </a>
+        <figcaption>Task IR · Agent 交接架构演进图：从 V6 严预算下基于回执的按需取证，演进到 V10 模型误差剖面确定性预填与状态冲突门控机制。</figcaption>
+      </figure>
+      <div class="arch-grid">
+        <div class="arch-callout">
+          <strong>核心架构权衡</strong>
+          <p>摒弃臃肿的自然语言总结与盲目全量继承，采用紧凑类型化 Task IR，结合 V6 先查执行回执的按需取证与 V10 冲突门控 + 模型误差剖面预填，兼顾输出 Token 预算与状态翻转场景的推理边界安全。</p>
+        </div>
+        <div class="arch-callout boundary">
+          <strong>个人贡献与外部边界</strong>
+          <p>个人独立设计与实验框架；V6 配对审计数据（18 任务构造 72 状态，单一 DeepSeek 接收模型下 72 vs 62）及后续本地 V10 多模型扩展实验均在其受控实验协议边界内报告。</p>
+        </div>
+      </div>
+    </section><section id="design-notes" class="case-section"><h2>系统设计与工程权衡详解</h2><div class="design-notes-grid"><article class="design-note-card"><h3>1. 为什么纯自然语言总结既超预算又容易发生“状态幻觉”</h3><p>传统长文本交接既消耗大量 Token，又容易模糊“已做/未做”的动作边界；而若机械继承上一轮全部 IR 字段，则在关键约束发生翻转时极易造成状态滞后误操作。Task IR 将目标、约束、回执与待办拆分为可核查的类型化槽位。</p></article><article class="design-note-card"><h3>2. V10 选择性状态继承：校准误差画像预填 + 冲突门控拦截</h3><p>V10 利用在校准集上统计出的 ModelErrorProfile（区分遗漏率与漂移率）确定性预填静态高确定标识字段，同时对高风险推理字段（next_action / result / plan）禁止越权预填；一旦 detect_state_conflicts 捕捉到已完成/待办重叠或显式冲突，立刻熔断继承并将变更边界置顶交由接收模型重新推理。</p></article></div></section><section class="case-section"><h2>真实界面截图与实验图表</h2><div class="evidence-gallery"><figure class="project-evidence evidence-agent-handoff"><a href="../../../assets/images/taskir-pareto-efficiency.webp" data-preview><img src="../../../assets/images/taskir-pareto-efficiency.webp" width="1600" height="668" alt="Task IR V10 与基线在不同 Token 预算下的帕累托效率曲线" loading="lazy"><span class="figure-enlarge">查看完整图片 ↗</span></a><figcaption>本地仓库受控实验图表：对比 DeepSeek-V3.2 与 Kimi-k2.5 在 1,200 Token 预算下各交接协议的输入长度与准确度帕累托前沿。</figcaption></figure><figure class="project-evidence evidence-agent-handoff"><a href="../../../assets/images/taskir-mechanism-attribution.webp" data-preview><img src="../../../assets/images/taskir-mechanism-attribution.webp" width="1600" height="641" alt="交接机制消融拆解：从 Generic IR、V8 自动继承到 V10 选择性继承" loading="lazy"><span class="figure-enlarge">查看完整图片 ↗</span></a><figcaption>机制归因拆解：分解误差画像校准预填与消除输出截断各自带来的准确率增益。</figcaption></figure><figure class="project-evidence evidence-agent-handoff"><a href="../../../assets/images/taskir-safety-conflict.webp" data-preview><img src="../../../assets/images/taskir-safety-conflict.webp" width="1600" height="644" alt="状态翻转冲突门控安全性与多跳 τ-bench 泛化评估" loading="lazy"><span class="figure-enlarge">查看完整图片 ↗</span></a><figcaption>冲突门控与多跳稳定性测试：展示禁用盲目继承如何在状态翻转配对样本中消除过时状态拷贝，并在多跳拓扑中维持稳定。</figcaption></figure></div></section><section id="code-excerpts" class="case-section"><h2>核心工程代码节选</h2><div class="code-showcase"><article class="code-card">
+          <div class="code-card-head"><span class="code-file">src/semantic_adaptation/v3/adapter.py</span><span class="code-lang">Python · Verified Excerpt</span></div>
+          <div class="code-meta"><h3>接收模型误差画像与状态翻转冲突门控核心逻辑</h3><p>以校准误差阈值决定静态字段是否预填，并在生成接收提示词前捕获 completed/pending 重叠与焦点工作项冲突。</p></div>
+          <pre><code>SENSITIVE_BOUNDARY_FIELDS = (&quot;next_action&quot;, &quot;result&quot;, &quot;plan&quot;)
+
+@dataclass
+class ModelErrorProfile:
+    model_alias: str
+    field_stats: Dict[str, Dict[str, Dict[str, float]]]
+
+    def should_prefill(self, schema_key: str, field: str, *, threshold: float = 0.05) -&gt; bool:
+        stats = self.field_stats.get(schema_key, {}).get(field)
+        if not stats or stats.get(&quot;total&quot;, 0) &lt;= 0:
+            return True
+        return stats.get(&quot;error_rate&quot;, 0.0) &gt;= threshold
+
+def detect_state_conflicts(facts: Dict[str, Any]) -&gt; tuple[bool, list[str]]:
+    reasons: list[str] = []
+    if facts.get(&quot;conflicts&quot;):
+        reasons.append(&quot;Explicit conflicts field is non-empty&quot;)
+    completed = {str(x).strip() for x in facts.get(&quot;completed&quot;, []) if str(x).strip()}
+    pending = {str(x).strip() for x in facts.get(&quot;pending&quot;, []) if str(x).strip()}
+    overlap = sorted(completed &amp; pending)
+    if overlap:
+        reasons.append(&quot;Overlap between completed &amp; pending: &quot; + &quot;, &quot;.join(overlap[:3]))
+    return bool(reasons), reasons</code></pre>
+        </article></div></section><section id="section-0" class="case-section"><h2>交接时要保留什么</h2><p>一段交接摘要可能遗漏已完成动作、仍然有效的约束，以及下一位 Agent 需要核实的事实。任务语义 IR 用统一结构保存目标、已完成与待办事项、证据及输出要求。</p></section><section id="section-1" class="case-section"><h2>从结构化交接到按需取证</h2><p>项目比较自然语言交接、通用 IR 和 IR 适配器。近期工作进一步加入按需取证：先核对派发回执，尚未派发时再查询用户确认，根据实际证据决定执行、核验或等待。</p></section><section id="section-2" class="case-section"><h2>评估动作与最终状态</h2><p>评测回放工具历史，检查目标对象、版本、工具回执与最终状态。配对样例只改变影响决策的关键事实，检验接收 Agent 是否据此正确切换动作。</p></section><section id="section-3" class="case-section"><h2>V6 的一次限定范围对照</h2><p>11 月 24 日审计记录包含由 18 个 τ-bench 历史任务构造的 72 个交接状态。在每组 108 次证据查询下，自适应取证得到 72 个正确终态，静态分配得到 62 个。实验限定于单一 DeepSeek 接收模型、等权反事实状态与双字段契约，不代表一般多 Agent 系统的成功率。</p></section><section id="section-4" class="case-section"><h2>下一步验证</h2><p>接下来需要在未见工具契约、不同查询成本与更多条件字段上验证。当前尚未证实字段排序规则相对简单自适应规则的独立优势。</p></section><section id="section-5" class="case-section"><h2>后续 V10 演进：选择性状态继承与冲突门控</h2><p>在 V6 审计基础上，本地仓库进一步演进出 V10 选择性状态继承架构：通过模型误差剖面（ModelErrorProfile）确定性预填静态标识字段，并在检测到状态翻转或冲突（detect_state_conflicts）时禁用盲目预填、改将边界约束置顶交给模型推理；已在 1,200 Token 预算上限下于 DeepSeek 与 Kimi 对照集开展工程延续实验。</p></section><section class="case-section" id="sources"><h2>回到原始材料。</h2><p class="source-note">依据本地任务语义 IR 实现、V5/V6 报告及 11 月 24 日配对审计，2026 年 11 月 27 日核对。本次网站同步未重跑原始实验。</p></section></div></div><div class="wrap next-study"><span>下一项探索</span><a href="../financial-forecasting/index.html">金融时间序列预测 ↗</a></div></main><footer class="site-footer"><p class="mono">dijia@portfolio ~ $ <span style="color:var(--accent)">exit 0</span></p><p>© 2026 张荻佳</p><div class="download-links"><a class="text-link" href="../../../output/pdf/Dijia-Zhang-HKU-IT-Deck-updated.pdf" download>港大 I&T 展示 PDF ↓</a><a class="text-link" href="../../../output/ppt/Dijia-Zhang-HKU-IT-Portfolio.pptx" download>演讲版 PPTX ↓</a><a class="text-link" href="../../../output/pdf/Dijia-Zhang-Portfolio-final.pdf" download>精选作品集 PDF ↓</a><a class="text-link" href="../../../output/pdf/Dijia-Zhang-CV.pdf" download>英文 CV ↓</a></div></footer><dialog class="image-dialog" aria-labelledby="preview-title"><div class="dialog-toolbar"><h2 id="preview-title"></h2><button type="button" data-close>关闭 ×</button></div><img alt=""><a class="text-link" data-original href="">打开原始图片 ↗</a></dialog></body></html>

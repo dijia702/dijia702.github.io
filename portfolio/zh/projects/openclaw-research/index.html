@@ -1,0 +1,32 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="张荻佳港大 MSc(I&amp;T) 作品集：系统架构设计、统计研究与 AI Agent 工程。"><meta name="theme-color" content="#fdf8f0"><title>OpenClaw 金融研究流程 · Dijia Zhang</title><link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../../../assets/style.css"><script src="../../../assets/site.js" defer></script></head><body id="top"><a class="skip" href="#main">跳转正文</a><nav class="site-header" aria-label="主导航"><div class="inner"><a class="logo" href="../../../zh/index.html">dijia<span>/portfolio</span></a><button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav" hidden>菜单</button><ul class="links" id="main-nav"><li><a href="../../../zh/index.html#architecture-map">架构与港大</a></li><li><a href="../../../zh/index.html#work">代表作</a></li><li><a href="../../../zh/index.html#more">更多项目</a></li><li><a href="../../../zh/index.html#experience">经历</a></li><li><a href="../../../zh/index.html#downloads">展示与资料</a></li><li><a href="../../../zh/index.html#contact">联系</a></li><li><a class="language" href="../../../projects/openclaw-research/index.html" data-language hreflang="en">EN</a></li></ul></div></nav><main id="main"><section class="case-hero wrap"><a class="back-link" href="../../../zh/work/index.html">← 全部作品</a><div class="case-heading"><div><p class="case-kind">OpenClaw 金融研究流程</p><h1>报告交付之后，还要被读懂。</h1><p class="lead">从自动化研究准备，到根据同事反馈改善报告阅读与来源检查，让流程更贴近实际使用。</p></div><div class="case-meta"><div><strong>我的贡献</strong><p>熊九九教育科技 Agent 开发实习，2026 年 5–6 月。负责流程实现、工具整合与报告版式迭代。</p></div><div><strong>项目状态</strong><p>实习项目 · 2026.05–06</p></div><div><strong>方法与工具</strong><p>OpenClaw · 15 个金融 Skills · 微信 / 飞书 · 定时执行</p></div></div></div></section><div class="wrap case-layout"><aside class="case-toc"><span>项目导航</span><a href="#architecture">系统架构与边界</a><a href="#design-notes">设计细节说明</a><a href="#section-0">重复出现的任务</a><a href="#section-1">限定范围的效率改善</a><a href="#section-2">同事反馈带来的改变</a><a href="#section-3">带入下一段实践的思考</a><a href="#sources">资料来源</a></aside><div class="case-body"><section id="architecture" class="case-section arch-blueprint">
+      <div class="arch-header">
+        <div>
+          <span class="arch-eyebrow">// 系统架构与权属边界</span>
+          <h2>分层系统架构图</h2>
+        </div>
+        <div class="course-chips"><span class="course-chip">INTC7001 Customer Discovery &amp; Prototyping</span><span class="course-chip">INTC7002 Tech Management</span></div>
+      </div>
+      <figure class="arch-figure">
+        <a href="../../../assets/diagrams/arch-openclaw-zh.svg" data-preview aria-label="放大查看系统架构图">
+          <img src="../../../assets/diagrams/arch-openclaw-zh.svg" width="1100" height="520" alt="OpenClaw 金融研究流程 系统架构图" loading="lazy">
+          <span class="figure-enlarge">全屏查看高清架构蓝图 ↗</span>
+        </a>
+        <figcaption>OpenClaw 以人为本的金融工作流闭环：定时编排 15 个金融 Skills 与微信/飞书多端推送，并依据团队同事在飞书端的使用反馈迭代报告排版、图表摘要与出处核验。</figcaption>
+      </figure><figure class="arch-figure" style="margin-top:18px">
+          <a href="../../../assets/diagrams/openclaw-before-after-zh.svg" data-preview aria-label="放大查看 OpenClaw 飞书 Before/After 对比图">
+            <img src="../../../assets/diagrams/openclaw-before-after-zh.svg" width="1100" height="520" alt="OpenClaw 飞书推送改版前后对比图" loading="lazy">
+            <span class="figure-enlarge">全屏查看飞书改版前后对比图（INTC7001 用户洞察） ↗</span>
+          </a>
+          <figcaption>INTC7001 用户洞察实证：将准备耗时从 30 分钟压缩至 3 分钟后，通过观察同事在飞书中的真实核验习惯，进一步将纯文本改版为可扫读视觉卡片与一键溯源锚点。</figcaption>
+        </figure>
+      <div class="arch-grid">
+        <div class="arch-callout">
+          <strong>核心架构权衡</strong>
+          <p>观察到同事虽拿到自动简报但仍需在飞书中逐条核验出处后，主动将开发重心从单纯提速转向飞书原生阅读排版、可视化摘要与来源锚点设计——成为连接技术自动化与真实用户需求转折点。</p>
+        </div>
+        <div class="arch-callout boundary">
+          <strong>个人贡献与外部边界</strong>
+          <p>熊九九教育科技实习项目，整合 15 个 OpenClaw 金融 Skills（日均 100+ 条信息）；约 30→3 分钟的提效明确限定于其中一项重复信息准备任务，不泛化为全研究效率结论。</p>
+        </div>
+      </div>
+    </section><section id="design-notes" class="case-section"><h2>系统设计与工程权衡详解</h2><div class="design-notes-grid"><article class="design-note-card"><h3>1. 顺应既有办公流：零迁移成本嵌入飞书日常入口</h3><p>团队同事日常重度依赖飞书协同，因此工作流放弃强制推广独立 Web 控制台，转而按盘前/盘中/盘后定时触发 15 个金融 Skills 并直接推送至微信与飞书频道，使特定重复资讯准备任务从约 30 分钟降至 3 分钟。</p></article><article class="design-note-card"><h3>2. 从真实反馈重构：排版层次 + 可视摘要 + 来源锚点</h3><p>在飞书上线后的真实观察发现，“生成快”并不等于“敢直接采信”——同事仍需在长段摘要中反复翻找数据来源。根据该一手反馈，团队将推送模板重构为视觉摘要结构+指标高亮+原文溯源链接，从根本上解决阅读与核验成本。</p></article></div></section><section id="section-0" class="case-section"><h2>重复出现的任务</h2><p>我将重复发生的金融研究任务转化为 OpenClaw 工作流，整合 15 个金融 Skills、多 Agent 编排、记忆与定时执行，覆盖盘前、盘中与盘后信息收集，并通过微信和飞书交付报告。</p></section><section id="section-1" class="case-section"><h2>限定范围的效率改善</h2><p>该流程每天处理 100 多条金融新闻。对其中一项重复准备任务，记录的耗时从约 30 分钟降至约 3 分钟。这是实习记录中单项任务的变化，并非针对全部研究活动的受控效率基准。</p></section><section id="section-2" class="case-section"><h2>同事反馈带来的改变</h2><p>同事日常已经在使用飞书。他们的反馈促使我调整报告版式，并加入更多可视化摘要。速度之外，我开始关注交付后的环节：读懂报告、检查来源，以及决定哪些内容值得继续研究。</p></section><section id="section-3" class="case-section"><h2>带入下一段实践的思考</h2><p>我希望在决定开发什么功能之前，先观察工具怎样融入他人的研究过程。这段经历影响了我在 PandaAI 的工作，也形成了我希望在港大开展用户研究的动机。</p></section><section class="case-section" id="sources"><h2>回到原始材料。</h2><p class="source-note">依据 2026 年 11 月港大申请材料中的项目记录整理。流程图为示意；当前资料未附公开演示与可复现评测包。</p></section></div></div><div class="wrap next-study"><span>下一项探索</span><a href="../budget-aware-routing/index.html">BOCQ / X-Idea ↗</a></div></main><footer class="site-footer"><p class="mono">dijia@portfolio ~ $ <span style="color:var(--accent)">exit 0</span></p><p>© 2026 张荻佳</p><div class="download-links"><a class="text-link" href="../../../output/pdf/Dijia-Zhang-HKU-IT-Deck-updated.pdf" download>港大 I&T 展示 PDF ↓</a><a class="text-link" href="../../../output/ppt/Dijia-Zhang-HKU-IT-Portfolio.pptx" download>演讲版 PPTX ↓</a><a class="text-link" href="../../../output/pdf/Dijia-Zhang-Portfolio-final.pdf" download>精选作品集 PDF ↓</a><a class="text-link" href="../../../output/pdf/Dijia-Zhang-CV.pdf" download>英文 CV ↓</a></div></footer><dialog class="image-dialog" aria-labelledby="preview-title"><div class="dialog-toolbar"><h2 id="preview-title"></h2><button type="button" data-close>关闭 ×</button></div><img alt=""><a class="text-link" data-original href="">打开原始图片 ↗</a></dialog></body></html>

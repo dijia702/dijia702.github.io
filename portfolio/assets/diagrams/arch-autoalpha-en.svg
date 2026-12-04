@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 520" role="img" aria-label="AutoAlpha Lab · Local Read-Only Research Workbench Architecture">
+<defs>
+  <style>
+    text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;}
+    .serif-title{font-family:"Times New Roman","Noto Serif SC","Songti SC",Georgia,serif;}
+  </style>
+  <marker id="arrowhead" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#6b5d4f"/></marker>
+  <marker id="arrowhead-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#456e44"/></marker>
+  <marker id="arrowhead-blue" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#356792"/></marker>
+</defs>
+<rect width="1100" height="520" rx="16" fill="#fffdf8" stroke="#d9ccb6" stroke-width="1.5"/>
+<text x="32" y="38" class="serif-title" font-size="19.5" font-weight="700" letter-spacing="0.2" fill="#3d3226">AutoAlpha Lab · Local Read-Only Research Workbench Architecture</text>
+<text x="32" y="59" class="serif-title" font-style="italic" font-size="12.2" fill="#6b5d4f">Task config -&gt; Read-only QuantBT lake -&gt; Common-sample diff -&gt; Human-gated CLI handoff</text>
+<rect x="28" y="88" width="1044" height="360" rx="14" fill="#fdf8f0" stroke="#456e44" stroke-width="1.4"/><rect x="42" y="77" width="589" height="22" rx="6" fill="#fffdf8" stroke="#456e44" stroke-width="1"/><text x="54" y="92" font-size="11" font-weight="700" fill="#456e44">Local Workbench Architecture (Zero Training · Immutable Lake · Human-in-the-Loop Gate)</text>
+<rect x="52" y="126" width="220" height="144" rx="10" fill="#eaf0e4" stroke="#456e44" stroke-width="1.5"/>
+<rect x="52" y="126" width="220" height="5" rx="2.5" fill="#456e44" opacity="0.90"/>
+<rect x="206.0" y="136" width="56.0" height="17" rx="8.5" fill="#456e44" opacity="0.14"/>
+<text x="234.0" y="147.5" text-anchor="middle" font-size="9.6" font-weight="700" fill="#456e44">Task</text>
+<text x="65" y="170" class="serif-title" font-size="13.2" font-weight="700" fill="#3d3226">1. Task &amp; Manifest</text>
+<text x="65" y="191.0" font-size="11.0" fill="#6b5d4f">• Goal -&gt; structured spec</text>
+<text x="65" y="208.5" font-size="11.0" fill="#6b5d4f">• Fixed window 2023-2026</text>
+<text x="65" y="226.0" font-size="11.0" fill="#6b5d4f">• Isolated task workspace</text>
+<text x="65" y="243.5" font-size="11.0" fill="#6b5d4f">• Data hash manifest lock</text>
+<rect x="306" y="126" width="240" height="144" rx="10" fill="#e8eff7" stroke="#356792" stroke-width="1.5"/>
+<rect x="306" y="126" width="240" height="5" rx="2.5" fill="#356792" opacity="0.90"/>
+<rect x="465.0" y="136" width="71.0" height="17" rx="8.5" fill="#356792" opacity="0.14"/>
+<text x="500.5" y="147.5" text-anchor="middle" font-size="9.6" font-weight="700" fill="#356792">Read-Only</text>
+<text x="319" y="170" class="serif-title" font-size="13.2" font-weight="700" fill="#3d3226">2. QuantBT Read Adapter</text>
+<text x="319" y="191.0" font-size="11.0" fill="#6b5d4f">• Direct Parquet read (zero copy)</text>
+<text x="319" y="208.5" font-size="11.0" fill="#6b5d4f">• In-memory subprocess loading</text>
+<text x="319" y="226.0" font-size="11.0" fill="#6b5d4f">• PIT alignment &amp; no-ML guard</text>
+<text x="319" y="243.5" font-size="11.0" fill="#6b5d4f">• Field coverage audit</text>
+<rect x="580" y="126" width="225" height="144" rx="10" fill="#f6efe2" stroke="#d9ccb6" stroke-width="1.5"/>
+<rect x="580" y="126" width="225" height="5" rx="2.5" fill="#456e44" opacity="0.90"/>
+<rect x="735.8" y="136" width="59.2" height="17" rx="8.5" fill="#456e44" opacity="0.14"/>
+<text x="765.4" y="147.5" text-anchor="middle" font-size="9.6" font-weight="700" fill="#456e44">Compare</text>
+<text x="593" y="170" class="serif-title" font-size="13.2" font-weight="700" fill="#3d3226">3. Evaluator &amp; Diff View</text>
+<text x="593" y="191.0" font-size="11.0" fill="#6b5d4f">• Pure formula eval (no training)</text>
+<text x="593" y="208.5" font-size="11.0" fill="#6b5d4f">• RankIC / ICIR / turnover</text>
+<text x="593" y="226.0" font-size="11.0" fill="#6b5d4f">• Common-sample correlation</text>
+<text x="593" y="243.5" font-size="11.0" fill="#6b5d4f">• Preserve metric conventions</text>
+<rect x="840" y="126" width="208" height="144" rx="10" fill="#faf0e8" stroke="#b56733" stroke-width="1.5"/>
+<rect x="840" y="126" width="208" height="5" rx="2.5" fill="#b56733" opacity="0.90"/>
+<rect x="961.1" y="136" width="76.9" height="17" rx="8.5" fill="#b56733" opacity="0.14"/>
+<text x="999.6" y="147.5" text-anchor="middle" font-size="9.6" font-weight="700" fill="#b56733">Human Gate</text>
+<text x="853" y="170" class="serif-title" font-size="13.2" font-weight="700" fill="#3d3226">4. Human Gate &amp; CLI</text>
+<text x="853" y="191.0" font-size="11.0" fill="#6b5d4f">• Human selects candidates</text>
+<text x="853" y="208.5" font-size="11.0" fill="#6b5d4f">• Offline equivalence check</text>
+<text x="853" y="226.0" font-size="11.0" fill="#6b5d4f">• Emit fixed CLI test task</text>
+<text x="853" y="243.5" font-size="11.0" fill="#6b5d4f">• Parse receipt back to archive</text>
+<rect x="52" y="304" width="996" height="124" rx="10" fill="#fffdf8" stroke="#d9ccb6" stroke-width="1.5"/>
+<rect x="52" y="304" width="996" height="5" rx="2.5" fill="#356792" opacity="0.90"/>
+<rect x="972.9" y="314" width="65.1" height="17" rx="8.5" fill="#356792" opacity="0.14"/>
+<text x="1005.4" y="325.5" text-anchor="middle" font-size="9.6" font-weight="700" fill="#356792">33 Tests</text>
+<text x="65" y="348" class="serif-title" font-size="13.2" font-weight="700" fill="#3d3226">Engineering Rigor · Connecting QuantBT Data to PandaAI Execution</text>
+<text x="65" y="369.0" font-size="11.0" fill="#6b5d4f">• 33 pytest checks passed: verifies source lake immutability, schema-change rejection &amp; tail holding-period truncation</text>
+<text x="65" y="386.5" font-size="11.0" fill="#6b5d4f">• Automates computation, auditing &amp; packaging while explicitly keeping candidate selection under human judgment</text>
+<line x1="272" y1="198" x2="306" y2="198" stroke="#456e44" stroke-width="1.6" marker-end="url(#arrowhead-accent)"/>
+<rect x="271.2" y="179.0" width="35.6" height="15" rx="3" fill="#fffdf8"/>
+<text x="289.0" y="190.0" text-anchor="middle" font-size="10" font-weight="600" fill="#456e44">Spec</text>
+<line x1="546" y1="198" x2="580" y2="198" stroke="#356792" stroke-width="1.6" marker-end="url(#arrowhead-blue)"/>
+<rect x="548.4" y="179.0" width="29.2" height="15" rx="3" fill="#fffdf8"/>
+<text x="563.0" y="190.0" text-anchor="middle" font-size="10" font-weight="600" fill="#356792">PIT</text>
+<line x1="805" y1="198" x2="840" y2="198" stroke="#456e44" stroke-width="1.6" marker-end="url(#arrowhead-accent)"/>
+<rect x="798.3" y="179.0" width="48.4" height="15" rx="3" fill="#fffdf8"/>
+<text x="822.5" y="190.0" text-anchor="middle" font-size="10" font-weight="600" fill="#456e44">Select</text>
+<line x1="32" y1="470" x2="1068" y2="470" stroke="#d9ccb6" stroke-width="1"/>
+<rect x="32" y="484" width="18" height="12" rx="3" fill="#456e44" fill-opacity="0.16" stroke="#456e44" stroke-width="1.5"/><text x="56" y="494" font-size="11" fill="#6b5d4f">Task &amp; evaluation core</text><rect x="225" y="484" width="18" height="12" rx="3" fill="#356792" fill-opacity="0.16" stroke="#356792" stroke-width="1.5"/><text x="249" y="494" font-size="11" fill="#6b5d4f">Read-only data adapter</text><rect x="418" y="484" width="18" height="12" rx="3" fill="#b56733" fill-opacity="0.16" stroke="#b56733" stroke-width="1.5"/><text x="442" y="494" font-size="11" fill="#6b5d4f">Human gate &amp; CLI handoff</text>
+<text x="1068" y="494" text-anchor="end" font-size="10.5" fill="#6b5d4f">Dijia Zhang · Architecture Blueprint</text>
+</svg>
