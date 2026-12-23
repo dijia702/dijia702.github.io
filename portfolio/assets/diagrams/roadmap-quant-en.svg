@@ -1,8 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 520" role="img" aria-label="Technical Roadmap 01 · Statistical Rigor → Verifiable Quant Engineering">
 <defs>
   <style>
-    text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;}
-    .serif-title{font-family:"Times New Roman","Noto Serif SC","Songti SC",Georgia,serif;}
+    text{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei UI","Microsoft YaHei","Segoe UI",sans-serif;}
+    .serif-title{font-family:"Songti SC","Noto Serif SC","STZhongsong","PingFang SC","Microsoft YaHei",Georgia,serif;}
   </style>
   <marker id="arrowhead" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#6b5d4f"/></marker>
   <marker id="arrowhead-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#456e44"/></marker>
@@ -10,7 +10,7 @@
 </defs>
 <rect width="1100" height="520" rx="16" fill="#fffdf8" stroke="#d9ccb6" stroke-width="1.5"/>
 <text x="32" y="38" class="serif-title" font-size="19.5" font-weight="700" letter-spacing="0.2" fill="#3d3226">Technical Roadmap 01 · Statistical Rigor → Verifiable Quant Engineering</text>
-<text x="32" y="59" class="serif-title" font-style="italic" font-size="12.2" fill="#6b5d4f">Evolution chain: First-Author Forecasting → QuantBT Constrained Engine → AutoAlpha Lab → HKU Capstone</text>
+<text x="32" y="59" font-size="12.2" fill="#6b5d4f">Evolution chain: First-Author Forecasting → QuantBT Constrained Engine → AutoAlpha Lab → HKU Capstone</text>
 <rect x="28" y="86" width="1044" height="214" rx="14" fill="#fdf8f0" stroke="#456e44" stroke-width="1.4"/><rect x="42" y="75" width="539" height="22" rx="6" fill="#fffdf8" stroke="#456e44" stroke-width="1"/><text x="54" y="90" font-size="11" font-weight="700" fill="#456e44">End-to-End Evolution Pipeline · Solving Real Researcher Friction Stage by Stage</text>
 <rect x="46" y="118" width="224" height="166" rx="10" fill="#e8eff7" stroke="#356792" stroke-width="1.5"/>
 <rect x="46" y="118" width="224" height="5" rx="2.5" fill="#356792" opacity="0.90"/>
@@ -71,5 +71,5 @@
 <text x="59" y="416.0" font-size="11.0" fill="#6b5d4f">• NDA Boundary: Proprietary EVO-TQX diagrams, CLI code, and internal documents are strictly excluded everywhere</text>
 <line x1="32" y1="470" x2="1068" y2="470" stroke="#d9ccb6" stroke-width="1"/>
 <rect x="32" y="484" width="18" height="12" rx="3" fill="#356792" fill-opacity="0.16" stroke="#356792" stroke-width="1.5"/><text x="56" y="494" font-size="11" fill="#6b5d4f">Statistical &amp; manuscript base</text><rect x="270" y="484" width="18" height="12" rx="3" fill="#456e44" fill-opacity="0.16" stroke="#456e44" stroke-width="1.5"/><text x="294" y="494" font-size="11" fill="#6b5d4f">Independent backtest/data core</text><rect x="514" y="484" width="18" height="12" rx="3" fill="#7656b7" fill-opacity="0.16" stroke="#7656b7" stroke-width="1.5"/><text x="538" y="494" font-size="11" fill="#6b5d4f">HKU MSc(I&amp;T) curriculum fit</text>
-<text x="1068" y="494" text-anchor="end" font-size="10.5" fill="#6b5d4f">Dijia Zhang · Architecture Blueprint</text>
+<text x="1068" y="494" text-anchor="end" font-size="10.5" fill="#6b5d4f">张荻佳 · 系统架构蓝图</text>
 </svg>

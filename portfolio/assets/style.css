@@ -397,3 +397,86 @@ section { padding: 62px 0; }
 @media(max-width:960px){
   .discovery-spotlight, .diff-grid { grid-template-columns: 1fr; }
 }
+
+/* ---- PandaAI EVO Public Product Overview Figure ---- */
+.selected-card .evidence-pandaai-research-tools { align-self: center; }
+.selected-card .evidence-pandaai-research-tools img,
+.case-body .evidence-pandaai-research-tools img {
+  height: auto;
+  object-fit: contain;
+  background: #fff;
+}
+.case-body .evidence-pandaai-research-tools img { max-height: 480px; }
+@media(max-width:768px){
+  .selected-card .evidence-pandaai-research-tools img,
+  .case-body .evidence-pandaai-research-tools img { height: auto; }
+}
+
+/* ---- Chinese Editorial Typography Alignment (Crisp CJK Rendering, No Fake Italic) ---- */
+html[lang^="zh"] {
+  --font-sans: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei UI', 'Microsoft YaHei', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-serif: 'Songti SC', 'Noto Serif SC', 'STZhongsong', 'PingFang SC', 'Microsoft YaHei UI', 'Microsoft YaHei', Georgia, serif;
+}
+html[lang^="zh"] body {
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 1.86;
+}
+html[lang^="zh"] .hero-kicker,
+html[lang^="zh"] .case-kind,
+html[lang^="zh"] .selected-title,
+html[lang^="zh"] .lead,
+html[lang^="zh"] .hero-ps-thesis,
+html[lang^="zh"] .section-desc,
+html[lang^="zh"] .hero-text .tagline {
+  font-style: normal;
+}
+html[lang^="zh"] .section-label {
+  text-transform: none;
+  letter-spacing: .06em;
+  font-family: var(--font-sans);
+  font-weight: 700;
+}
+html[lang^="zh"] .hero-kicker,
+html[lang^="zh"] .case-kind {
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: 13px;
+  letter-spacing: .03em;
+}
+html[lang^="zh"] .selected-title,
+html[lang^="zh"] .lead,
+html[lang^="zh"] .hero-ps-thesis,
+html[lang^="zh"] .section-desc {
+  font-family: var(--font-sans);
+}
+html[lang^="zh"] .hero-stat-val {
+  font-family: var(--font-sans);
+  letter-spacing: -.01em;
+}
+html[lang^="zh"] .project-brief > div {
+  grid-template-columns: 76px minmax(0, 1fr);
+}
+
+/* ---- Award External Link & PandaAI Ceremony Photo ---- */
+.award-ext-link {
+  display: inline-flex;
+  align-items: center;
+  margin-left: 10px;
+  padding: 2px 9px;
+  border-radius: 5px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--accent);
+  background: var(--accent-light);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.award-ext-link:hover { text-decoration: underline; }
+.cert-img-cover { object-fit: cover; object-position: center; }
+.case-body .evidence-factor-competitions img {
+  height: auto;
+  max-height: 480px;
+  object-fit: contain;
+  background: #121622;
+}

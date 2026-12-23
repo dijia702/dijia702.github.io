@@ -107,24 +107,24 @@
 
       rulesPill.className = `diff-pill ${state.t1 ? 'changed' : 'unchanged'}`;
       rulesPill.textContent = state.t1
-        ? (zh ? '[Market Rules] 已变 · 启用 T+1' : '[Market Rules] Changed · T+1 Active')
-        : (zh ? '[Market Rules] 未变 · T+0 理想' : '[Market Rules] Unchanged · T+0');
+        ? (zh ? '[交易规则] 已变 · 启用 T+1' : '[Market Rules] Changed · T+1 Active')
+        : (zh ? '[交易规则] 未变 · T+0 理想' : '[Market Rules] Unchanged · T+0');
 
       costPill.className = `diff-pill ${state.slippage ? 'changed' : 'unchanged'}`;
       costPill.textContent = state.slippage
-        ? (zh ? '[Cost Model] 已变 · 15 bps' : '[Cost Model] Changed · 15 bps')
-        : (zh ? '[Cost Model] 未变 · 0 bps' : '[Cost Model] Unchanged · 0 bps');
+        ? (zh ? '[成本模型] 已变 · 15 bps' : '[Cost Model] Changed · 15 bps')
+        : (zh ? '[成本模型] 未变 · 0 bps' : '[Cost Model] Unchanged · 0 bps');
 
       if (state.holdout) {
         gatePill.className = 'diff-pill blocked';
-        gatePill.textContent = zh ? '[Split Gate] 拦截 · Holdout 越界' : '[Split Gate] Blocked · Holdout';
+        gatePill.textContent = zh ? '[切分门控] 拦截 · Holdout 越界' : '[Split Gate] Blocked · Holdout';
         gateEl.className = 'diff-conflict-banner warn';
         gateEl.textContent = zh
           ? 'Task IR 门控：已拦截 · 检测到 Holdout 窗口与训练集状态重叠，禁止自动继承。'
           : 'Task IR Gate: BLOCKED · Holdout window & completed/pending overlap detected; auto-inheritance aborted.';
       } else {
         gatePill.className = 'diff-pill unchanged';
-        gatePill.textContent = zh ? '[Split Gate] 训练集 · 通过' : '[Split Gate] Train Segment · Pass';
+        gatePill.textContent = zh ? '[切分门控] 训练集 · 通过' : '[Split Gate] Train Segment · Pass';
         gateEl.className = 'diff-conflict-banner ok';
         gateEl.textContent = zh
           ? 'Task IR 门控：通过 · 未检测到 Holdout 越界或状态冲突。'
@@ -137,11 +137,11 @@
       if (state.holdout) parts.push(zh ? '2026 H2 Holdout 窗口' : '2026 H2 holdout split');
       if (!parts.length) {
         reasonEl.textContent = zh
-          ? 'Run B 与 Run A 假设完全一致（Factor AST、数据哈希与市场规则均未变化）。'
+          ? '实验 B 与实验 A 假设完全一致（因子 AST、数据哈希与交易规则均未变化）。'
           : 'Run B matches Run A identically across Factor AST, Data Hash, and Market Rules.';
       } else {
         reasonEl.textContent = zh
-          ? `在 Factor AST 与数据哈希不变的前提下，${parts.join(' + ')} 共同导致了收益与夏普变化。`
+          ? `在因子 AST 与数据哈希不变的前提下，${parts.join(' + ')} 共同导致了收益与夏普变化。`
           : `${parts.join(' + ')} drove the divergence while Factor AST and Data Hash stayed identical.`;
       }
     };
