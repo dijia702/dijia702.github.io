@@ -474,9 +474,10 @@ html[lang^="zh"] .project-brief > div {
 }
 .award-ext-link:hover { text-decoration: underline; }
 .cert-img-cover { object-fit: cover; object-position: center; }
+.cert-img-poster { object-fit: cover; object-position: top; background: #060b14; }
 .case-body .evidence-factor-competitions img {
-  height: auto;
-  max-height: 480px;
+  height: 360px;
   object-fit: contain;
-  background: #121622;
+  object-position: center;
+  background: #0c1220;
 }
